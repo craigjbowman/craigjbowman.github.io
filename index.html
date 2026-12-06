@@ -127,6 +127,23 @@
     .hero {
       padding: 4rem 0 3rem;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+    .hero-photo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      margin-top: 0.75rem;
+      border: 3px solid var(--border);
+    }
+    .hero-text { flex: 1; min-width: 0; }
+    @media (max-width: 700px) {
+      .hero { flex-direction: column; gap: 1.25rem; }
+      .hero-photo { width: 100px; height: 100px; margin-top: 0; }
     }
     .hero-eyebrow {
       font-size: 0.75rem;
@@ -303,36 +320,6 @@
     }
   </style>
 
-  <!-- ── Awards / Grants ── -->
-  <style>
-    .award-list { list-style: none; }
-    .award-item {
-      display: grid;
-      grid-template-columns: 3.5rem 1fr;
-      gap: 0 1rem;
-      padding: 0.6rem 0;
-      border-top: 1px solid var(--border);
-      align-items: start;
-    }
-    .award-item:first-child { border-top: none; padding-top: 0; }
-    .award-year {
-      font-size: 0.72rem;
-      color: var(--muted);
-      padding-top: 0.1rem;
-    }
-    .award-name {
-      font-size: 0.85rem;
-      color: var(--text);
-      font-weight: 400;
-    }
-    .award-amount {
-      font-size: 0.75rem;
-      color: var(--teal);
-      font-weight: 600;
-      margin-left: 0.4rem;
-    }
-  </style>
-
   <!-- ── Mobile nav ── -->
   <style>
     .mobile-header {
@@ -415,7 +402,6 @@
   <a href="#research" onclick="document.getElementById('mobileNav').classList.remove('open')">Research</a>
   <a href="#publications" onclick="document.getElementById('mobileNav').classList.remove('open')">Publications</a>
   <a href="#experience" onclick="document.getElementById('mobileNav').classList.remove('open')">Experience</a>
-  <a href="#awards" onclick="document.getElementById('mobileNav').classList.remove('open')">Awards</a>
 </nav>
 
 <!-- Sidebar -->
@@ -455,25 +441,24 @@
 <main class="main">
 
   <!-- Hero -->
-  <div class="hero" style="display:flex; gap:2.5rem; align-items:flex-start;">
-  <img src="headshot.jpg" alt="Craig Bowman"
-       style="width:140px; height:140px; border-radius:50%;
-              object-fit:cover; flex-shrink:0; margin-top:0.5rem;
-              border:3px solid #E0E0E0;">
-    <div class="hero-eyebrow">NC State University · HIER Lab</div>
-    <h1 class="hero-name">Your Name</h1>
-    <p class="hero-desc">
-      I build robots that learn. My research sits at the intersection of
-      locomotion, manipulation, and reinforcement learning — training
-      policies that transfer from simulation to the real world and hold up
-      when things get unpredictable.
-    </p>
-    <div class="hero-tags">
-      <span class="tag">Reinforcement Learning</span>
-      <span class="tag">Locomotion</span>
-      <span class="tag">Manipulation</span>
-      <span class="tag">Sim-to-Real</span>
-      <span class="tag">Continual Learning</span>
+  <div class="hero">
+    <img src="headshot.jpg" alt="Your Name" class="hero-photo">
+    <div class="hero-text">
+      <div class="hero-eyebrow">NC State University · HIER Lab</div>
+      <h1 class="hero-name">Your Name</h1>
+      <p class="hero-desc">
+        I build robots that learn. My research sits at the intersection of
+        locomotion, manipulation, and reinforcement learning — training
+        policies that transfer from simulation to the real world and hold up
+        when things get unpredictable.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Reinforcement Learning</span>
+        <span class="tag">Locomotion</span>
+        <span class="tag">Manipulation</span>
+        <span class="tag">Sim-to-Real</span>
+        <span class="tag">Continual Learning</span>
+      </div>
     </div>
   </div>
 
@@ -596,30 +581,6 @@
             <li>What you built or discovered.</li>
           </ul>
         </div>
-      </li>
-    </ul>
-  </section>
-
-  <!-- Awards -->
-  <section id="awards">
-    <h2 class="section-title">Awards &amp; Funding</h2>
-    <ul class="award-list">
-      <li class="award-item">
-        <span class="award-year">20XX</span>
-        <span class="award-name">
-          NSF Graduate Research Fellowship (GRFP)
-          <span class="award-amount">$111,000</span>
-        </span>
-      </li>
-      <li class="award-item">
-        <span class="award-year">20XX</span>
-        <span class="award-name">Award or Scholarship Name
-          <span class="award-amount">$X,XXX</span>
-        </span>
-      </li>
-      <li class="award-item">
-        <span class="award-year">20XX</span>
-        <span class="award-name">Another Honor or Recognition</span>
       </li>
     </ul>
   </section>
