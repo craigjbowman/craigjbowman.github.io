@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Craig Bowman | Robotics & Reinforcement Learning</title>
+  <title>Your Name | Robotics & Reinforcement Learning</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -19,7 +19,15 @@
       --sidebar-w: 260px;
       --gap:       2rem;
     }
-    
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:    #141414;
+        --navy:  #E8E8E8;
+        --text:  #CCCCCC;
+        --muted: #777777;
+        --border:#2A2A2A;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
@@ -46,8 +54,8 @@
       top: 0; left: 0;
       width: var(--sidebar-w);
       height: 100vh;
-      background: #111111;
-      color: var(--bg);
+      background: #1A1A1A;
+      color: #F8F8F8;
       display: flex;
       flex-direction: column;
       padding: 2.5rem 1.75rem;
@@ -58,7 +66,7 @@
       font-family: 'DM Serif Display', serif;
       font-size: 1.45rem;
       line-height: 1.2;
-      color: #111111;
+      color: #fff;
       margin-bottom: 0.35rem;
     }
     .sidebar-role {
@@ -73,7 +81,7 @@
     .sidebar-nav li + li { margin-top: 0.1rem; }
     .sidebar-nav a {
       display: block;
-      color: rgba(0,0,0,0.6);
+      color: rgba(255,255,255,0.65);
       font-size: 0.82rem;
       font-weight: 400;
       padding: 0.35rem 0;
@@ -83,7 +91,7 @@
       transition: color 0.15s, border-color 0.15s;
     }
     .sidebar-nav a:hover, .sidebar-nav a.active {
-      color: #111111;
+      color: #fff;
       border-left-color: var(--teal);
       text-decoration: none;
     }
@@ -95,12 +103,12 @@
     }
     .sidebar-links a {
       font-size: 0.75rem;
-      color: rgba(0,0,0,0.5);
+      color: rgba(255,255,255,0.45);
       display: flex;
       align-items: center;
       gap: 0.4rem;
     }
-    .sidebar-links a:hover { color: #111111; text-decoration: none; }
+    .sidebar-links a:hover { color: #fff; text-decoration: none; }
     .sidebar-links svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
   </style>
 
@@ -331,7 +339,7 @@
       display: none;
       position: sticky;
       top: 0;
-      background: var(--navy);
+      background: #1A1A1A;
       color: #fff;
       padding: 0.75rem 1.25rem;
       z-index: 200;
@@ -354,7 +362,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: var(--navy);
+      background: #1A1A1A;
       z-index: 300;
       flex-direction: column;
       padding: 2rem;
@@ -447,7 +455,12 @@
 <main class="main">
 
   <!-- Hero -->
-  <div class="hero">
+  <div class="hero" style="display:flex; gap:2.5rem; align-items:flex-start;">
+  <img src="headshot.jpg" alt="Craig Bowman"
+       style="width:140px; height:140px; border-radius:50%;
+              object-fit:cover; flex-shrink:0; margin-top:0.5rem;
+              border:3px solid #E0E0E0;">
+  <div>
     <div class="hero-eyebrow">NC State University · HIER Lab</div>
     <h1 class="hero-name">Your Name</h1>
     <p class="hero-desc">
